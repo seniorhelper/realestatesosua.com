@@ -1,19 +1,15 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
-        xmlns:xhtml="http://www.w3.org/1999/xhtml">
-
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://realestatesosua.com/</loc>
-    <lastmod>2026-10-09</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>1.0</priority>
+    <lastmod>2026-12-22</lastmod>
   </url>
-
   <url>
-    <loc>https://realestatesosua.com/sitemap.html</loc>
-    <lastmod>2026-04-28</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.4</priority>
+    <loc>https://realestatesosua.com/sosua-neighborhoods/</loc>
+    <lastmod>2026-12-22</lastmod>
   </url>
-
+  <url>
+    <loc>https://realestatesosua.com/sitemap/</loc>
+    <lastmod>2026-12-22</lastmod>
+  </url>
 </urlset>
