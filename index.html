@@ -1302,6 +1302,13 @@
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-V53X56NPNN"></script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-V53X56NPNN');</script>
 <script>(function(){function s(n,p){try{gtag('event',n,p)}catch(e){}}document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href^="tel:"]');if(a)s('phone_click',{phone_number:a.getAttribute('href').slice(4),link_text:(a.textContent||'').trim().slice(0,60)})},true);document.addEventListener('submit',function(e){var f=e.target;if(!f||f.getAttribute('role')==='search'||/search/i.test(f.id+' '+f.className+' '+(f.action||'')))return;var id=f.id||f.getAttribute('name')||f.className||'form';if(/estimat|calc/i.test(id+' '+(f.action||'')))s('estimator_use',{form_id:id});s('generate_lead',{form_id:id})},true);window.etAB=function(n,v){var k='etab_'+n,x;try{x=localStorage.getItem(k)}catch(e){}if(!x||v.indexOf(x)<0){x=v[Math.floor(Math.random()*v.length)];try{localStorage.setItem(k,x)}catch(e){}}s('ab_view',{experiment:n,variant:x});try{gtag('set','user_properties',{['ab_'+n]:x})}catch(e){}document.documentElement.setAttribute('data-ab-'+n,x);return x}})();</script>
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta http-equiv="Content-Security-Policy" content="object-src 'none'; base-uri 'self'; upgrade-insecure-requests">
+<link rel="manifest" href="/site.webmanifest">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<script src="/install.js" defer></script>
+<script src="/lead-send.js" defer></script>
+<meta property="og:image" content="https://realestatesosua.com/og-card.jpg">
 </head>
 <body>
 
@@ -1363,8 +1370,8 @@
     </div>
 
     <form id="qualifierForm" method="POST" data-a="aW5mbw==" data-b="ZXlldG9hZC5jb20=">
-      <!-- Honeypot -->
-      <div class="hp-field"><input type="text" name="_honey" tabindex="-1" autocomplete="off"></div>
+      
+      <div class="hp-field"><input type="text" name="_honey" aria-hidden="true" tabindex="-1" autocomplete="off"></div>
       <input type="hidden" name="_subject" value="New lead — realestatesosua.com">
       <input type="hidden" name="_template" value="table">
       <input type="hidden" name="_captcha" value="false">
@@ -1440,7 +1447,7 @@
           <p>We will reply by email or phone. While you wait, read the <a href="/sosua-neighborhoods/">neighborhood guide</a>.</p>
         </div>
       </div>
-    </form>
+    <p class="form-legal" style="font-size:14px;line-height:1.5;margin:12px 0 0;grid-column:1/-1;flex-basis:100%">By sending this, you agree we may call, text or email you about your request. Reply STOP to any text to opt out. Consent is not a condition of purchase. <a href="/privacy/" style="color:inherit;text-decoration:underline">Privacy policy</a>.</p></form>
   </div>
 </section>
 
@@ -1459,7 +1466,7 @@
   <div class="section-tag">Asking prices</div>
   <h2 class="section-title speakable-market">What Sosúa Homes <em>Are Listed For</em></h2>
   <p class="section-sub">These are asking prices from public listings in December 2026. Sale prices are not public, so ask your agent or attorney for real comparable sales.</p>
-  <div style="overflow-x:auto">
+  <div style="overflow-x:auto" tabindex="0" role="region" aria-label="Market comparison table">
   <table class="askt">
     <tr><th>Type</th><th>Listed</th><th>Range</th><th>Median ask</th></tr>
     <tr><td>Condos</td><td>297</td><td>US$58,000 to US$2.6 million</td><td>About US$235,500</td></tr>
@@ -1804,6 +1811,7 @@
     </div>
     <p>Powered by <a href="https://eyetoad.com" target="_blank" rel="nofollow noopener">eyetoad.com</a></p>
   </div>
+<div class="site-util" style="padding:14px 16px;text-align:center;font-size:14px;line-height:1.6"><a style="color:inherit;text-decoration:underline;display:inline-block;padding:8px 6px" href="/privacy/">Privacy</a> &middot; <a style="color:inherit;text-decoration:underline;display:inline-block;padding:8px 6px" href="/accessibility/">Accessibility</a></div>
 </footer>
 
 <!-- =============================================
@@ -1842,7 +1850,7 @@
     document.getElementById('dot-' + currentStep)?.classList.add('active');
   }
 
-  // Form submit is handled by the FormSubmit AJAX script at the end of the page.
+  // Form submit is handled by our lead server script at the end of the page.
   // On success, show the existing success step.
   document.getElementById('qualifierForm').addEventListener('fs:sent', function() {
     for (let i = 1; i <= 5; i++) {
@@ -1887,7 +1895,7 @@
 </script>
 
 <script>
-/* Lead form + email plumbing: address assembled at runtime, posts to FormSubmit via AJAX */
+/* Lead form + email plumbing: address assembled at runtime, posts to our lead server */
 (function(){
   var T0 = Date.now();
   function addr(el){ return atob(el.getAttribute('data-a')) + String.fromCharCode(64) + atob(el.getAttribute('data-b')); }
@@ -1911,7 +1919,7 @@
       var btn = form.querySelector('[type="submit"]');
       if (btn) btn.disabled = true;
       st.textContent = 'Sending...';
-      fetch('https://formsubmit.co/ajax/' + addr(form), { method: 'POST', headers: { Accept: 'application/json' }, body: new FormData(form) })
+      fetch('https://clients.eyetoad.com/lead/send.php', { method: 'POST', headers: { Accept: 'application/json' }, body: new FormData(form) })
         .then(function(r){ if (!r.ok) throw new Error('http'); return r.json(); })
         .then(function(d){
           if (d && String(d.success) === 'false') throw new Error('fs');
